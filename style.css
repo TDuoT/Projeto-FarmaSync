@@ -1,0 +1,383 @@
+/* ============ RESET & VARIABLES ============ */
+* {
+    margin: 0; /* remove margens padrão do navegador */
+    padding: 0; /* remove padding padrão do navegador */
+    box-sizing: border-box; /* inclui borda/padding no tamanho total do elemento */
+}
+
+:root {
+    /* Light Mode Colors */
+    --primary-color: #0d7dfd; /* cor principal para cabeçalho e botões */
+    --secondary-color: #56a5ff; /* cor secundária para detalhes */
+    --accent-color: #ffffff; /* cor de destaque, botões e links */
+    --text-dark: #333; /* cor escura do texto */
+    --bg-light: #f4f4f4; /* cor de fundo do site em modo claro */
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* sombra global */
+    --text-color: #0d7dfd; /* cor do texto principal */
+    --bg-color: #ffffff; /* cor de fundo padrão de cards */
+    --card-bg: #f9f9f9; /* cor interna de cards */
+    --border-color: #e0e0e0; /* cor de bordas */
+}
+
+/* Dark Mode Colors */
+body.dark-mode {
+    --primary-color: #0a0c4d; /* cabeçalho em modo escuro */
+    --secondary-color: #1b1d63; /* texto e elementos secundários no escuro */
+    --accent-color: #ffffff; /* detalhes em branco no escuro */
+    --text-dark: #e0e0e0; /* texto claro */
+    --bg-light: #0a0c4d; /* fundo do body em escuro */
+    --text-color: #ffffff; /* texto primário em escuro */
+    --bg-color: #1e0f0f; /* fundo de area */
+    --card-bg: #1a1d3a; /* cards escuros */
+    --border-color: #333; /* bordas escuras */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* fonte global */
+    color: var(--text-color); /* aplica cor do texto definida */
+    background-color: var(--bg-light); /* aplica o fundo do site */
+    line-height: 1.6; /* espaco entre linhas */
+    transition: background-color 0.3s ease, color 0.3s ease; /* transición suave entre temas */
+}
+
+/* ============ HEADER & NAV ============ */
+header {
+    background-color: var(--primary-color); /* cor de fundo do header */
+    color: #ffffff; /* cor do texto do header */
+    padding: 20px 0; /* padding superior e inferior */
+    position: sticky; /* fixar no topo ao rolar */
+    top: 0; /* posição superior */
+    z-index: 100; /* ficar acima de outros elementos */
+    box-shadow: var(--shadow); /* sombra do header */
+    transition: background-color 0.3s ease; /* transição de cor */
+}
+
+.header-top {
+    display: flex; /* layout em linha */
+    justify-content: space-between; /* espaço entre título, nav e botão */
+    align-items: center; /* alinhamento vertical */
+    padding: 0 20px; /* espaço lateral */
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 2.5em; /* tamanho do título */
+    letter-spacing: 1px; /* espaçamento das letras */
+    font-weight: 700; /* negrito */
+    text-align: left; /* alinha o título à esquerda */
+}
+
+nav {
+    display: flex; /* layout em linha */
+    justify-content: center; /* centraliza links */
+    gap: 40px; /* espaçamento entre links */
+    flex-wrap: wrap; /* quebra em várias linhas em telas pequenas */
+    margin: 0 auto;
+}
+
+nav a {
+    color: #fff; /* cor do link */
+    text-decoration: none; /* remove sublinhado */
+    font-weight: 600; /* negrito leve */
+    font-size: 1.3em; /* tamanho da fonte */
+    transition: all 0.3s ease; /* muda suavemente no hover */
+    position: relative; /* conserva pseudo-elementos posicionados */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ============ THEME TOGGLE ============ */
+.theme-toggle {
+    background: none; /* botão transparente para o tema */
+    border: 2px solid var(--secondary-color); /* contorno visível */
+    color: var(--secondary-color); /* cor do ícone */
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background-color: var(--secondary-color); /* fundo no hover */
+    color: var(--primary-color); /* ícone muda no hover */
+    transform: scale(1.1);
+}
+
+.theme-icon {
+    display: inline-block;
+    width: 100%;
+    /* ícone rotativo na troca de tema */
+}
+
+/* ============ HERO SECTION ============ */
+/* ====== Seção Hero (cabeçalho principal) ====== */
+#hero {
+    background-color: var(--secondary-color); /* fundo do hero */
+    color: var(--secondary-color); /* texto do hero */
+    padding: 100px 20px; /* espaçamento interno */
+    text-align: center; /* centra o texto */
+    min-height: 800px; /* altura mínima da seção, altura do meio */
+    display: flex;
+    flex-direction: column; /* texto em coluna */
+    justify-content: center; /* alinha no centro vertical */
+    align-items: center; /* alinha no centro horizontal */
+    position: relative;
+    overflow: hidden;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="1200" height="400" fill="black"/><rect width="1200" height="400" fill="url(%23grid)"/></svg>');
+    opacity: 0.3;
+}
+
+#hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+#hero h1 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#hero p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    color: var(--accent-color);
+}
+
+#hero a {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+#hero a:hover {
+    background-color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 22, 22, 0.3);
+}
+
+/* ============ PRODUCTS SECTION ============ */
+#products {
+    padding: 80px 20px; /* espaço interno para a seção */
+    max-width: 1200px; /* largura máxima */
+    margin: 0 auto; /* centraliza horizontalmente */
+}
+
+#products h2 {
+    text-align: center; /* título centralizado */
+    font-size: 2.5em; /* tamanho do título */
+    margin-bottom: 60px; /* margem inferior */
+    color: var(--text-color); /* cor do texto */
+    letter-spacing: 1px; /* espaçamento entre letras */
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.product {
+    background: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+}
+
+.product:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product:hover img {
+    transform: scale(1.1);
+}
+
+.product h3 {
+    font-size: 1.5em;
+    margin: 20px;
+    color: var(--primary-color);
+}
+
+.product p {
+    padding: 0 20px 20px 20px;
+    color: var(--text-color);
+    flex-grow: 1;
+}
+
+.product a {
+    margin: 0 20px 20px 20px;
+    padding: 12px 25px;
+    background-color: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.product a:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color); /* cor do ver detalhes */
+    transform: scale(1.05);
+}
+
+/* ============ FOOTER ============ */
+footer {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 80px;
+    transition: background-color 0.3s ease;
+}
+
+footer p {
+    font-size: 1em;
+    margin: 0;
+}
+
+/* ============ RESPONSIVENESS ============ */
+@media (max-width: 768px) {
+    header {
+        padding: 15px;
+    }
+
+    .header-top {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    #hero h1 {
+        font-size: 2em;
+    }
+
+    #hero p {
+        font-size: 1.2em;
+    }
+
+    #hero a {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+
+    #products h2 {
+        font-size: 2em;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 15px;
+    }
+
+    .header-top {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    nav {
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    nav a {
+        font-size: 1em;
+    }
+
+    #hero {
+        padding: 60px 20px;
+        min-height: 300px;
+    }
+
+    #hero h1 {
+        font-size: 1.5em;
+    }
+
+    #hero p {
+        font-size: 1em;
+    }
+
+    #products {
+        padding: 40px 20px;
+    }
+
+    #products h2 {
+        font-size: 1.5em;
+        margin-bottom: 30px;
+    }
+}
